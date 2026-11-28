@@ -27,7 +27,7 @@ function App() {
     O: 'You',
   });
 
-  const [gameTurns, setGameTurns] = useState([]); 
+  const [gameTurns, setGameTurns] = useState([]);
   // const [hasWinner, setHasWinner] = useState(false);
   // const [activePlayer, setActivePlayer] = useState('X');
 
