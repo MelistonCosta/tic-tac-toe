@@ -7,7 +7,12 @@ import Log from "./components/Log"
 import { WINNING_COMBINATIONS } from "./winning-combinations"
 import GameOver from "./components/GameOver"
 
-const initialGameBoard = [
+const PLAYERS = {
+  X: 'Player 1',
+  O: 'Player 2',
+}
+
+const INITIAL_GAME_BOARD = [
   [null, null, null],
   [null, null, null],
   [null, null, null],
@@ -28,7 +33,7 @@ function deriveGameBoard(gameTurns) {
     const {row, col} = square;
     gameBoard[row][col] = player;
   }
-  retun gameBoard;
+  return gameBoard;
 }
 
 function deriveWinner(gameBoard, players) {
@@ -47,10 +52,7 @@ function deriveWinner(gameBoard, players) {
 }
 
 function App() {
-  const [players, setPlayers] = useState({
-    X: 'Meliston',
-    O: 'You',
-  });
+  const [players, setPlayers] = useState(PLAYERS);
 
   const [gameTurns, setGameTurns] = useState([]);
   // const [hasWinner, setHasWinner] = useState(false);
@@ -96,8 +98,8 @@ function App() {
       <main>
         <div id="game-container">
           <ol id="players" className="highlight-player">
-            <Player initialName={players.X} symbol='X' isActive={activePlayer === 'X'} onChangeName={handlePlayerNameChange} /> {/* noEdit */}
-            <Player initialName={players.O} symbol='O' isActive={activePlayer === 'O'} onChangeName={handlePlayerNameChange} />
+            <Player initialName={PLAYERS.X} symbol='X' isActive={activePlayer === 'X'} onChangeName={handlePlayerNameChange} /> {/* noEdit */}
+            <Player initialName={PLAYERS.O} symbol='O' isActive={activePlayer === 'O'} onChangeName={handlePlayerNameChange} />
           </ol>
           {(winner || hasDraw) && <GameOver winner={winner} onRestart={handleRestart} />}
           <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard} />
